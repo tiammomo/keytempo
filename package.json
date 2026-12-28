@@ -1,0 +1,50 @@
+{
+  "name": "keytempo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:web": "vite build",
+    "build:go": "go build -trimpath -o bin/ .",
+    "build": "npm run build:web && npm run build:go",
+    "start": "npm run build && npm run serve",
+    "serve": "node scripts/serve.mjs",
+    "test:go": "go test ./...",
+    "test": "node --test src/test/*.test.mjs && npm run test:go",
+    "test:ui": "playwright test",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@fontsource-variable/noto-sans-sc": "^5.2.0",
+    "@radix-ui/react-tooltip": "^1.5.2",
+    "@tanstack/react-query": "^5.108.10",
+    "lucide-react": "^1.96.0",
+    "mobx": "^7.1.9",
+    "mobx-react-lite": "^5.1.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "axe-core": "^4.11.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  },
+  "description": "用可控时钟观察缓存失效，也可只读查看 Redis 键和剩余有效期。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tiammomo/keytempo.git"
+  },
+  "license": "Apache-2.0"
+}
