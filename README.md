@@ -1,5 +1,7 @@
 # KeyTempo · 缓存与过期时间
 
+**[用户使用指南](docs/USER_GUIDE.md)** · [给订单设置十秒有效期](docs/USER_GUIDE.md#给订单设置十秒有效期) · [常见问题](docs/USER_GUIDE.md#常见问题排查)
+
 用可控时钟观察缓存失效，也可只读查看 Redis 键和剩余有效期。
 
 ![KeyTempo 界面](docs/preview.png)
